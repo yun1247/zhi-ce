@@ -49,7 +49,7 @@ class CareerMatcher {
       }
     }
 
-    return weightSum > 0 ? Math.round((total / weightSum) * 100) : 0;
+    return weightSum > 0 ? Math.round(total / weightSum) : 0;
   }
 
   /**
@@ -120,7 +120,7 @@ class CareerMatcher {
     );
     
     if (careerSet.size === 0) return 0;
-    const score = intersection.length / careerSet.length;
+    const score = intersection.length / careerSet.size;
     return Math.round(Math.min(score, 1) * 100);
   }
 
