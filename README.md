@@ -2,6 +2,8 @@
 
 > 把你的性格、技能、偏好告诉我，我来帮你找到最适合的职业方向。
 
+**[在线体验 / Live demo](https://yun1247.github.io/zhi-ce/)**
+
 ## Project overview (English)
 
 Zhi-ce is a browser-based career exploration tool. It uses a transparent, rule-based scoring engine to match a short questionnaire against 33 sample career profiles and show a ranked list with a score breakdown. No account or backend is required. Open `index.html` to try it locally.
