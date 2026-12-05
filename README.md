@@ -1,6 +1,10 @@
-﻿# 🧭 职测 · 你的职业匹配助手
+# 🧭 职测 · 你的职业匹配助手
 
 > 把你的性格、技能、偏好告诉我，我来帮你找到最适合的职业方向。
+
+## Project overview (English)
+
+Zhi-ce is a browser-based career exploration tool. It uses a transparent, rule-based scoring engine to match a short questionnaire against 33 sample career profiles and show a ranked list with a score breakdown. No account or backend is required. Open `index.html` to try it locally.
 
 ## 这是什么
 
@@ -8,7 +12,7 @@
 
 ### 核心特色
 
-- **🎯 多维度匹配**：性格 × 兴趣 × 技能 × 工作方式 × 生活方式 × 价值观
+- **🎯 多维度匹配**：性格、兴趣、技能、工作方式和价值观等维度
 - **📊 量化结果**：每个职业给出 0-100% 匹配度，附带各维度得分
 - **🔍 透明算法**：匹配逻辑完全开源，你可以看到为什么推荐这个职业
 - **📱 开箱即用**：纯前端，不需要任何后端，浏览器直接打开
@@ -18,7 +22,7 @@
 
 ```bash
 # 克隆仓库
-git clone https://github.com/your-username/zhi-ce.git
+git clone https://github.com/yun1247/zhi-ce.git
 
 # 直接用浏览器打开
 cd zhi-ce
@@ -26,7 +30,9 @@ open index.html   # macOS
 start index.html  # Windows
 ```
 
-不需要安装任何依赖，纯 HTML/CSS/JS，浏览器直接运行。
+不需要安装项目依赖。也可以在仓库目录运行 `python -m http.server 8000`，然后打开 `http://localhost:8000`。
+
+**体验流程**：填写性格滑块，选择技能和兴趣，再设置工作偏好并点击「开始匹配」。结果按综合分排序，展示符合学历筛选条件的前 10 项以及分项得分。答案保存在当前浏览器会话，不需要账号，也不会上传到项目服务器。分数只作职业探索参考，不是录取、就业或薪资预测。
 
 ## 技术栈
 
@@ -57,12 +63,14 @@ zhi-ce/
 
 | 维度 | 权重 | 匹配方法 |
 |------|------|----------|
-| 性格 (RIASEC) | 25% | 六维差异余弦相似度 |
+| 性格 (RIASEC) | 25% | 六维评分的归一化绝对差 |
 | 兴趣 | 20% | 关键词重叠率 |
 | 技能 | 20% | 技能覆盖度 |
 | 工作方式 | 15% | 偏好匹配 |
-| 生活方式 | 10% | 兼容度 |
+| 生活方式 | 10% | 兼容度（引擎支持，当前问卷未单独收集） |
 | 价值观 | 10% | 一致性 |
+
+没有数据的维度不参与计算，其余权重会重新归一化。
 
 ## 未来计划
 
