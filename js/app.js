@@ -174,9 +174,9 @@ function showResults(profile) {
   const results = matcher.match(profile);
   
   const eduOrder = { "不限": 0, "大专": 1, "本科": 2, "硕士": 3, "博士": 4 };
-  const userEdu = eduOrder[profile.education] || 2;
+  const userEdu = eduOrder[profile.education] ?? eduOrder["本科"];
   
-  const filtered = results.filter(r => {
+  const filtered = profile.education === "不限" ? results : results.filter(r => {
     const careerEdu = eduOrder[r.career.min_education] || 0;
     return careerEdu <= userEdu;
   });
@@ -289,6 +289,8 @@ function restart() {
     document.getElementById(s.id + "-val").textContent = "3";
   });
   document.querySelectorAll("input[type=checkbox]").forEach(c => c.checked = false);
+  const education = document.getElementById("education");
+  education.value = Array.from(education.options).find(option => option.defaultSelected).value;
   document.querySelectorAll(".step").forEach((s, i) => s.classList.toggle("active", i === 0));
   nextStep(1);
 }
